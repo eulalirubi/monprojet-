@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RévisePol</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f2f5f9;
+      color: #172033;
+    }
+    main {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px #0002;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    #resultat {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RévisePol</h1>
+    <p>Un quiz simple pour réviser la politique et la géopolitique.</p>
+
+    <h2 id="question"></h2>
+    <div id="reponses"></div>
+    <p id="resultat"></p>
+    <button id="suivant">Question suivante</button>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "Quelle organisation réunit la majorité des États européens ?",
+        reponses: ["L'Union européenne", "L'OTAN", "L'ONU"],
+        bonne: 0
+      },
+      {
+        question: "Quelle est la capitale de la France ?",
+        reponses: ["Lyon", "Paris", "Marseille"],
+        bonne: 1
+      },
+      {
+        question: "Quel organe vote les lois en France ?",
+        reponses: ["Le Parlement", "La Banque de France", "Le Conseil européen"],
+        bonne: 0
+      }
+    ];
+
+    let position = 0;
+    let score = 0;
+    let repondu = false;
+
+    function afficherQuestion() {
+      repondu = false;
+      document.getElementById("resultat").textContent = "";
+      document.getElementById("suivant").textContent = "Question suivante";
+
+      const question = questions[position];
+      document.getElementById("question").textContent = question.question;
+
+      const zone = document.getElementById("reponses");
+      zone.innerHTML = "";
+
+      question.reponses.forEach((reponse, index) => {
+        const bouton = document.createElement("button");
+        bouton.textContent = reponse;
+        bouton.onclick = () => verifierReponse(index);
+        zone.appendChild(bouton);
+      });
+    }
+
+    function verifierReponse(index) {
+      if (repondu) return;
+      repondu = true;
+
+      if (index === questions[position].bonne) {
+        score++;
+        document.getElementById("resultat").textContent = "Bonne réponse !";
+      } else {
+        document.getElementById("resultat").textContent = "Réponse incorrecte.";
+      }
+    }
+
+    document.getElementById("suivant").onclick = () => {
+      if (!repondu) {
+        document.getElementById("resultat").textContent =
+          "Répondez d'abord à la question.";
+        return;
+      }
+
+      position++;
+
+      if (position >= questions.length) {
+        document.getElementById("question").textContent =
+          "Quiz terminé ! Score : " + score + "/" + questions.length;
+        document.getElementById("reponses").innerHTML = "";
+        document.getElementById("suivant").textContent = "Recommencer";
+        document.getElementById("suivant").onclick = () => {
+          position = 0;
+          score = 0;
+          afficherQuestion();
+        };
+      } else {
+        afficherQuestion();
+      }
+    };
+
+    afficherQuestion();
+  </script>
+</body>
+</html>
